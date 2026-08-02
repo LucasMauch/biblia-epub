@@ -80,7 +80,7 @@ export function nombreArchivo(ext,plan){
   return `plan-${g}-${plan.total}dias-${v}.${ext}`;
 }
 
-export async function generarEpub(plan,fechas,libros,onProgreso){
+export async function generarEpub(plan,fechas,libros,onProgreso,onAviso){
   const zip = new JSZip();
   zip.file("mimetype","application/epub+zip",{compression:"STORE"});
   zip.file("META-INF/container.xml",
@@ -119,7 +119,9 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
         manifiesto.push(`<item id="img-tapa" href="portada.jpg" media-type="image/jpeg"/>`);
         img = `<img src="portada.jpg" alt="" />`;
         hayImgTapa = true;
-      }catch(e){ /* Sin imagen si falla la descarga; la tapa sigue andando solo con texto. */ }
+      }catch(e){
+        if(onAviso) onAviso("No se pudo agregar la imagen de la portada (revisá la conexión); el resto del EPUB salió bien.");
+      }
     }
     const cuerpo = estiloId==="moderno"
       ? `${catHtml}<h1>${tit}</h1>${subHtml}<p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`

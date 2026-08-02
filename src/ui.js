@@ -328,14 +328,18 @@ async function generar(formato){
     const libros={}; nums.forEach(n=>{ if(CACHE[S.version+":"+n]) libros[n]=CACHE[S.version+":"+n]; });
 
     msg("Armando el archivo…"); barra(60);
-    let blob,nombre;
-    if(formato==="epub"){ blob=await generarEpub(PLAN,FECHAS,libros,pc=>barra(60+pc*0.4)); nombre=nombreArchivo("epub",PLAN); }
+    let blob,nombre,avisoPortada=null;
+    if(formato==="epub"){
+      blob=await generarEpub(PLAN,FECHAS,libros,pc=>barra(60+pc*0.4),a=>avisoPortada=a);
+      nombre=nombreArchivo("epub",PLAN);
+    }
     else { blob=generarTxt(PLAN,FECHAS,libros); nombre=nombreArchivo("txt",PLAN); barra(100); }
 
     bajar(blob,nombre);
     barra(100);
     const mb=(blob.size/1048576);
-    msg(`Listo: ${nombre} · ${mb<1?Math.round(blob.size/1024)+" KB":mb.toFixed(1).replace(".",",")+" MB"}`);
+    const tam = mb<1?Math.round(blob.size/1024)+" KB":mb.toFixed(1).replace(".",",")+" MB";
+    msg(avisoPortada ? `Listo: ${nombre} · ${tam}. ${avisoPortada}` : `Listo: ${nombre} · ${tam}`, !!avisoPortada);
   }catch(e){
     msg(e.message||"Algo falló al generar el archivo.",true);
     barra(0);
