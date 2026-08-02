@@ -6,7 +6,7 @@
 import {
   LIBROS, VERSIONES, PLANTILLAS, CATEGORIAS, ATAJOS, DIAS_SEM, MESES, esc
 } from './datos.js';
-import { S, usarLocal, esLocal, infoVersion, libroSirve, capsLibro } from './estado.js';
+import { S, usarLocal, esLocal, infoVersion, libroSirve, capsLibro, tituloPlan } from './estado.js';
 import { armarPlan, capsGrupo, fechasDe, fCorta, fLarga, referencia } from './plan.js';
 import { CACHE, traerLibro, traerTodo } from './fuentes.js';
 import { Almacen } from './almacen.js';
@@ -211,17 +211,22 @@ function pintarPantalla(){
   }
 
   if(diaPrevia===-1){
-    const titulo = S.grupos.map(g=>g.nombre).join(" · ") || "Plan de lectura";
+    const {titulo, sub} = tituloPlan();
     const fin = FECHAS && FECHAS[FECHAS.length-1];
     const rango = FECHAS ? `Del ${esc(fCorta(FECHAS[0]))}<br>al ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
     const rangoLinea = FECHAS ? `${esc(fCorta(FECHAS[0]))} – ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
     const estilo = S.fmt.portadaEstilo;
+    const subHtml = sub ? `<p class="p-tapa-sub">${esc(sub)}</p>` : "";
     p.innerHTML =
       `<div class="p-tapa p-tapa-${esc(estilo)}">`+
-      (estilo==="moderno"
-        ? `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+      (estilo==="ilustrada"
+        ? `<img class="p-tapa-img" src="portada-dore.jpg" alt="" />`+
+          `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+          `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`
+        : estilo==="moderno"
+        ? `<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
           `<p class="p-tapa-meta">${esc(infoVersion().nombre)} · ${rangoLinea}</p>`
-        : `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+        : `<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
           `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`+
           `<p class="p-tapa-rango">${rango}</p>`)+
       `</div>`;
@@ -492,7 +497,11 @@ function conectar(){
   const chk = (id,k)=>$("#"+id).onchange = e=>{ S.fmt[k]=e.target.checked; muestraCache={clave:null,html:""}; recalcular(); };
   chk("parrafoVerso","parrafoVerso"); chk("justificado","justificado");
   chk("conPortada","portada"); chk("conIndice","indice"); chk("conResumen","resumen");
-  $("#estiloPortada").onchange = e=>{ S.fmt.portadaEstilo=e.target.value; recalcular(); };
+  $("#estiloPortada").onchange = e=>{
+    S.fmt.portadaEstilo=e.target.value;
+    $("#ayudaIlustrada").hidden = e.target.value!=="ilustrada";
+    recalcular();
+  };
 
   $("#diaAnterior").onclick = ()=>verDia(diaPrevia-1);
   $("#diaSiguiente").onclick = ()=>verDia(diaPrevia+1);

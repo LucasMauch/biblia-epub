@@ -2,7 +2,7 @@
    Parte de BibliaEPUB — https://github.com/LucasMauch/biblia-epub */
 
 import { LIBROS, esc } from './datos.js';
-import { S, infoVersion, capsLibro, esLocal } from './estado.js';
+import { S, infoVersion, capsLibro, esLocal, tituloPlan } from './estado.js';
 import { referencia, fCorta, fLarga } from './plan.js';
 import { cuerpoHTML } from './render.js';
 
@@ -34,6 +34,10 @@ sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
 .tapa-moderno .meta { margin-top: 8em; font-size: 0.8em; }
 .tapa-ficha h1 { font-size: 1.2em; text-transform: uppercase; letter-spacing: 0.05em; }
 .tapa-ficha p { font-size: 0.85em; }
+.tapa .sub { font-size: 0.8em; color: #555; margin: 0 0 0.8em 0; }
+.tapa-ilustrada { padding-top: 0; }
+.tapa-ilustrada img { width: 100%; display: block; margin: 0 0 1.2em 0; }
+.tapa-ilustrada h1 { font-size: 1.3em; }
 .indice p { margin: 0.15em 0; font-size: 0.9em; text-align: left; }
 `;
 }
@@ -87,7 +91,7 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
   const O = zip.folder("OEBPS");
   O.file("estilo.css",hojaEstilo());
 
-  const titulo = (S.grupos.map(g=>g.nombre).join(" · ") || "Plan de lectura") + ` — ${plan.total} días`;
+  const titulo = tituloPlan().titulo + ` — ${plan.total} días`;
   const uuid = "urn:uuid:"+((self.crypto && crypto.randomUUID)
     ? crypto.randomUUID()
     : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{
@@ -95,15 +99,28 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
       }));
 
   const manifiesto=[], lomo=[], nav=[];
-  let orden=1;
+  let orden=1, hayImgTapa=false;
 
   if(S.fmt.portada){
-    const titulo = esc(S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura");
-    const estilo = S.fmt.portadaEstilo && S.fmt.portadaEstilo!=="actual" ? " tapa-"+S.fmt.portadaEstilo : "";
+    const {titulo:nombrePlan, sub} = tituloPlan();
+    const tit = esc(nombrePlan);
+    const estiloId = S.fmt.portadaEstilo || "actual";
+    const estilo = estiloId!=="actual" ? " tapa-"+estiloId : "";
+    const subHtml = sub ? `<p class="sub">${esc(sub)}</p>` : "";
     const rangoLargo = fechas ? `Del ${fLarga(fechas[0])}<br />al ${fLarga(fechas[fechas.length-1])}` : `${plan.total} días`;
-    const cuerpo = S.fmt.portadaEstilo==="moderno"
-      ? `<h1>${titulo}</h1><p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
-      : `<h1>${titulo}</h1><p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
+    let img = "";
+    if(estiloId==="ilustrada"){
+      try{
+        const buf = await fetch("portada-dore.jpg").then(r=>r.arrayBuffer());
+        O.file("portada.jpg", buf);
+        manifiesto.push(`<item id="img-tapa" href="portada.jpg" media-type="image/jpeg"/>`);
+        img = `<img src="portada.jpg" alt="" />`;
+        hayImgTapa = true;
+      }catch(e){ /* Sin imagen si falla la descarga; la tapa sigue andando solo con texto. */ }
+    }
+    const cuerpo = estiloId==="moderno"
+      ? `<h1>${tit}</h1>${subHtml}<p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
+      : `${img}<h1>${tit}</h1>${subHtml}<p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
     O.file("tapa.xhtml",xhtml("Portada",`<div class="tapa${estilo}">${cuerpo}</div>`));
     manifiesto.push(`<item id="tapa" href="tapa.xhtml" media-type="application/xhtml+xml"/>`);
     lomo.push(`<itemref idref="tapa"/>`);
@@ -145,7 +162,7 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
     <dc:identifier id="BookId">${uuid}</dc:identifier>
     <dc:date>${new Date().toISOString().slice(0,10)}</dc:date>
     <dc:rights>${esc(esLocal()?"Uso personal.":"Texto bíblico de dominio público.")}</dc:rights>
-  </metadata>
+${hayImgTapa ? '    <meta name="cover" content="img-tapa"/>\n' : ''}  </metadata>
   <manifest>
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
     <item id="css" href="estilo.css" media-type="text/css"/>

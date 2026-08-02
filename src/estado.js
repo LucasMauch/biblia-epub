@@ -1,7 +1,7 @@
 /* Estado de la aplicación y consultas que dependen de la versión activa.
    Parte de BibliaEPUB — https://github.com/LucasMauch/biblia-epub */
 
-import { LIBROS, VERSIONES } from './datos.js';
+import { LIBROS, VERSIONES, PLANTILLAS } from './datos.js';
 
 export const S = {
   version:"valera",
@@ -40,5 +40,14 @@ export function libroSirve(n){
 export function capsLibro(n){
   if(esLocal() && LOCAL_ACTIVA && LOCAL_ACTIVA.caps[n]) return LOCAL_ACTIVA.caps[n];
   return LIBROS[n-1].caps;
+}
+
+/* Título y bajada para la portada: si hay una plantilla conocida activa,
+   usa su nombre descriptivo ("Nuevo Testamento en 90 días") en vez de los
+   nombres crudos de los grupos de lectura ("Nuevo Testamento"). */
+export function tituloPlan(){
+  const p = S.plantilla && PLANTILLAS.find(x=>x.id===S.plantilla);
+  if(p) return {titulo:p.tit, sub:p.sub||""};
+  return {titulo:S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura", sub:""};
 }
 
