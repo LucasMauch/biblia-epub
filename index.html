@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Biblia en EPUB gratis: planes de lectura para tu ebook</title>
+<meta name="description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
+<link rel="canonical" href="https://lucasmauch.github.io/biblia-epub/" />
+<meta name="theme-color" content="#DBDEDA" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BibliaEPUB" />
+<meta property="og:url" content="https://lucasmauch.github.io/biblia-epub/" />
+<meta property="og:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
+<meta property="og:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
+<meta property="og:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BibliaEPUB: planes de lectura bíblica en EPUB" />
+<meta property="og:locale" content="es_AR" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
+<meta name="twitter:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica." />
+<meta name="twitter:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%237A1F2B'/%3E%3Cpath d='M14 7h4v18h-4z' fill='%23F3F5F5'/%3E%3Cpath d='M7 14h18v4H7z' fill='%23F3F5F5'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" sizes="512x512" href="icon-512.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Petrona:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/estilos.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BibliaEPUB",
+  "url": "https://lucasmauch.github.io/biblia-epub/",
+  "description": "Generador de planes de lectura bíblica en español. Descarga el plan como EPUB para lectores de tinta electrónica como el Xteink X4, Kobo o Boox.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (funciona en el navegador)",
+  "browserRequirements": "Requiere JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "BibliaEPUB", "url": "https://github.com/LucasMauch/biblia-epub" },
+  "license": "https://opensource.org/license/mit/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo paso el plan a mi Xteink X4 u otro lector de tinta electrónica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Descargá el EPUB o el TXT. Pasalo por Wi-Fi o por microSD (el Xteink X4 no acepta USB) y abrilo. El EPUB viene partido día por día y sin imágenes, liviano para que un lector modesto no se trabe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve para Kindle, Kobo, Boox u otro ebook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El EPUB es un formato estándar: Kobo, Boox y la mayoría de los lectores lo abren directo. Para Kindle hay que mandarlo por «Enviar a Kindle», que lo convierte automáticamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué versiones de la Biblia están disponibles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Todas de dominio público. En español, la Reina-Valera 1909, la más cercana al castellano de hoy; la 1858, solo Nuevo Testamento; las Sagradas Escrituras 1569, la traducción original de Casiodoro de Reina; y el Evangelio de Lucas en caló, traducido por George Borrow en 1837. En otros idiomas hay tres en inglés y la Almeida en portugués. La Reina-Valera 1960, la NVI, la NTV y la LBLA no están: siguen con derechos vigentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo usar mi propia traducción de la Biblia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. En «Biblias propias» cargás un archivo .xmm o .xml (Zefania) que vos armaste. Se lee y se guarda en el navegador: no viaja a ningún servidor ni queda grabado en el sitio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta y hace falta crear una cuenta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es gratis y no pide registro. Todo el plan se arma en el navegador; nada se sube a ningún servidor."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="cont">
+    <div class="marca">
+      <div class="eyebrow">BibliaEPUB · software libre</div>
+      <h1>Planes de lectura bíblica <em>a medida</em></h1>
+      <p class="bajada">Elegí qué leer y en cuánto tiempo. BibliaEPUB arma el plan y lo descargás como EPUB, listo para tu lector de bolsillo.</p>
+      <p class="fuente">Todo se arma en tu navegador: no se envía nada a ningún servidor. <a href="https://github.com/LucasMauch/biblia-epub">Código en GitHub</a>.</p>
+    </div>
+  </div>
+</header>
+
+<main class="taller">
+  <section class="controles">
+
+    <div class="ficha">
+      <h2><span class="num">1</span> Versión</h2>
+      <div class="cuerpo">
+        <div class="pestanas">
+          <button class="pest" type="button" id="pestPub" aria-pressed="true">Dominio público</button>
+          <button class="pest" type="button" id="pestMias" aria-pressed="false">Biblias propias</button>
+        </div>
+
+        <div id="panelPub">
+          <select id="version"></select>
+          <p class="ayuda" id="ayudaVersion"></p>
+        </div>
+
+        <div id="panelMias" hidden>
+          <p class="ayuda" style="margin:0 0 12px">Para una biblia armada por vos: una traducción propia, una compilación, una armonía de los Evangelios.</p>
+          <div class="zona" id="zona">
+            <b>Arrastrá acá tu archivo</b>
+            <span>o <button class="enlace" type="button" id="elegir">buscalo en el disco</button></span>
+            <small>Formato <code>.xmm</code> (OpenLP/OpenSong) o <code>.xml</code> (Zefania). También abre un <code>.zip</code> si tenés varias partes.</small>
+          </div>
+          <input type="file" id="archivos" multiple accept=".xmm,.xml,.zip" style="display:none">
+          <div id="eleccionZip"></div>
+          <div class="mias" id="listaMias"></div>
+          <p class="ayuda" id="estadoImport">Tu archivo se queda en este navegador. Nada se sube a ningún lado.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <h2><span class="num">2</span> Recorrido <span class="pista">elegí una plantilla o armá la tuya</span></h2>
+      <div class="cuerpo">
+        <div id="plantillas"></div>
+        <p class="ayuda aviso" id="notaPlantilla" hidden></p>
+        <div id="bloqueGrupos">
+          <details class="plegable" id="plegableGrupos">
+            <summary>Ajustar los libros y el ritmo a mano</summary>
+            <div class="plegable-cuerpo">
+              <p class="ayuda" style="margin:0 0 12px">Cada grupo avanza por su cuenta. Con dos o más leés en paralelo: por ejemplo el Antiguo Testamento y un evangelio el mismo día.</p>
+              <div id="grupos"></div>
+              <button class="atajo" id="addGrupo" type="button">+ Agregar grupo</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="ficha" id="fichaRitmo">
+      <h2><span class="num">3</span> Ritmo</h2>
+      <div class="cuerpo">
+        <div class="campo">
+          <label class="check"><input type="radio" name="ritmo" value="dias" checked>
+            <span>Terminar en una cantidad de días<small>Reparte los capítulos parejo a lo largo del plazo.</small></span></label>
+          <div class="fila" style="margin:0 0 12px 26px">
+            <input type="number" id="totalDias" min="1" max="3650" value="365">
+            <div style="flex:2 1 200px" class="ayuda" id="ritmoInfo"></div>
+          </div>
+          <label class="check"><input type="radio" name="ritmo" value="caps">
+            <span>Fijar capítulos por día<small>Cada grupo usa el número que le pusiste arriba. El plan dura lo que haga falta.</small></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <h2><span class="num">4</span> Calendario</h2>
+      <div class="cuerpo">
+        <label class="check"><input type="checkbox" id="usarFechas" checked>
+          <span>Poner fechas reales en cada día</span></label>
+        <div id="bloqueFechas">
+          <div class="campo fila">
+            <div><label class="et">Empieza el</label><input type="date" id="fechaInicio"></div>
+            <div><label class="et">Días de lectura</label>
+              <div class="semana" id="semana"></div>
+            </div>
+          </div>
+        </div>
+        <p class="ayuda">Sin fechas, los días quedan numerados: «Día 1», «Día 2»… Útil si querés empezar cuando se te dé la gana.</p>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <h2><span class="num">5</span> Formato del libro <span class="pista">pensado para 480 × 800 px</span></h2>
+      <div class="cuerpo">
+        <div class="campo fila">
+          <div>
+            <label class="et">Cuerpo de letra</label>
+            <select id="tamano">
+              <option value="0.85">Chico — entra más texto</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.15">Grande</option>
+              <option value="1.3">Muy grande</option>
+            </select>
+          </div>
+          <div>
+            <label class="et">Números de versículo</label>
+            <select id="numeros">
+              <option value="sup" selected>Voladitos</option>
+              <option value="corch">Entre corchetes</option>
+              <option value="no">Sin números</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="parrafoVerso">
+          <span>Un párrafo por versículo<small>Más aireado; ocupa bastantes más páginas.</small></span></label>
+        <label class="check"><input type="checkbox" id="justificado">
+          <span>Texto justificado</span></label>
+        <label class="check"><input type="checkbox" id="conPortada" checked>
+          <span>Incluir portada</span></label>
+        <label class="check"><input type="checkbox" id="conIndice" checked>
+          <span>Incluir índice de días</span></label>
+        <label class="check"><input type="checkbox" id="conResumen" checked>
+          <span>Encabezar cada día con la lista de pasajes</span></label>
+      </div>
+    </div>
+
+    <div class="ficha previa" id="fichaPrevia">
+      <h2>Los primeros días <span class="pista">tocá una fila para verla en la pantalla</span></h2>
+      <div style="padding:0"><table id="tablaPrevia"><thead><tr><th style="width:1%">Día</th><th>Lecturas</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+  </section>
+
+  <aside class="lateral">
+    <div class="banco">
+      <div class="x4">
+        <div class="x4-marco">
+          <div class="x4-pantalla" id="pantalla" aria-live="polite" aria-label="Cómo se va a ver el día en la pantalla del lector"></div>
+          <div class="p-flash" id="pantallaFlash" aria-hidden="true"></div>
+        </div>
+        <button class="x4-boton arriba" type="button" id="diaAnterior" aria-label="Ver el día anterior" title="Día anterior"></button>
+        <button class="x4-boton abajo" type="button" id="diaSiguiente" aria-label="Ver el día siguiente" title="Día siguiente"></button>
+      </div>
+      <p class="x4-pie">
+        <span>Xteink X4 · 480 × 800</span>
+        <strong id="contadorDia">Día 1</strong>
+      </p>
+    </div>
+
+    <div class="resumen">
+      <h2>El plan</h2>
+      <div class="datos">
+        <div class="dato"><span>Días</span><b id="rDias">—</b></div>
+        <div class="dato"><span>Capítulos</span><b id="rCaps">—</b></div>
+        <div class="dato"><span>Promedio por día</span><b id="rProm">—</b></div>
+        <div class="dato"><span>Termina</span><b id="rFin" style="font-size:13px">—</b></div>
+        <div class="dato"><span>Páginas aprox.</span><b id="rPag">—</b></div>
+      </div>
+      <div class="acciones">
+        <button class="btn" id="btnEpub" type="button">Descargar EPUB</button>
+        <button class="btn sec" id="btnTxt" type="button">Descargar TXT</button>
+        <div class="barra"><i id="barra"></i></div>
+        <div class="estado" id="estado">Listo para generar.</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="nota">
+  <div class="nota-cols">
+    <div>
+      <h3>Pasarlo al lector</h3>
+      <ol>
+        <li>Descargá el EPUB o el TXT.</li>
+        <li>Pasalo por Wi-Fi o por microSD — el X4 no acepta USB.</li>
+        <li>Abrilo. Si tarda, probá el TXT o achicá el plan.</li>
+      </ol>
+      <p style="margin-top:10px">El EPUB viene partido día por día y sin imágenes, liviano para que un lector modesto no se trabe. Kobo, Boox y la mayoría de los lectores lo abren directo; para Kindle hay que mandarlo por «Enviar a Kindle», que lo convierte solo.</p>
+    </div>
+
+    <div>
+      <h3>Las versiones</h3>
+      <p>Todas de dominio público. En español, la <b>Reina-Valera 1909</b> es la más cercana al castellano de hoy; la <b>1858</b> cubre solo el Nuevo Testamento; las <b>Sagradas Escrituras 1569</b> son la traducción original de Casiodoro de Reina. Se suma el <b>Evangelio de Lucas en caló</b>, traducido por George Borrow en 1837. En otros idiomas hay tres en inglés y la Almeida en portugués.</p>
+      <p>La Reina-Valera 1960 no está, ni va a estar: sigue con derechos vigentes, igual que la NVI, la NTV y la LBLA.</p>
+    </div>
+
+    <div>
+      <h3>Biblias propias</h3>
+      <p>En «Biblias propias» cargás un archivo <code>.xmm</code> o <code>.xml</code> (Zefania) que vos armaste. Se lee y se guarda en este navegador: no viaja a ningún servidor ni queda grabado en el sitio.</p>
+    </div>
+  </div>
+
+  <p class="firma">Software libre bajo licencia MIT. Inspirado en el generador de planes de Ben Kaiser para la Berean Standard Bible. El texto de las versiones públicas viene de getBible.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>

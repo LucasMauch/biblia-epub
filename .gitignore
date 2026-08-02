@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+*.log
+
+# Nunca subir textos bíblicos al repositorio.
+# Las versiones públicas se piden a getBible en tiempo de ejecución y las
+# propias se quedan en el navegador de cada persona.
+*.epub
+*.xmm
+*.ewb
+*.rar
