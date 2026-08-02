@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lucasmauch.github.io/biblia-epub/sitemap.xml
+Sitemap: https://bibliaepub.netlify.app/sitemap.xml

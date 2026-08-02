@@ -13,7 +13,7 @@ export const S = {
   usarFechas:true,
   inicio:new Date().toISOString().slice(0,10),
   semana:[0,1,2,3,4,5,6],
-  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,indice:true,resumen:true}
+  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,portadaEstilo:"actual",indice:true,resumen:true}
 };
 
 /* Biblia propia en uso: {clave, nombre, libros, caps} */

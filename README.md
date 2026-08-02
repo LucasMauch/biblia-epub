@@ -2,7 +2,7 @@
 
 Generador de planes de lectura bíblica en español. Armás tu recorrido, elegís el ritmo y te llevás un **EPUB** listo para un lector de tinta electrónica de bolsillo.
 
-**→ [Probalo acá](https://lucasmauch.github.io/biblia-epub/)**
+**→ [Probalo acá](https://bibliaepub.netlify.app/)**
 
 Todo pasa en tu navegador. No hay servidor, no hay cuenta, no se sube nada.
 

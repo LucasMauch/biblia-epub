@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Biblia en EPUB gratis: planes de lectura para tu ebook</title>
 <meta name="description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
-<link rel="canonical" href="https://lucasmauch.github.io/biblia-epub/" />
+<link rel="canonical" href="https://bibliaepub.netlify.app/" />
 <meta name="theme-color" content="#DBDEDA" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BibliaEPUB" />
-<meta property="og:url" content="https://lucasmauch.github.io/biblia-epub/" />
+<meta property="og:url" content="https://bibliaepub.netlify.app/" />
 <meta property="og:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
 <meta property="og:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
-<meta property="og:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+<meta property="og:image" content="https://bibliaepub.netlify.app/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="BibliaEPUB: planes de lectura bíblica en EPUB" />
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
 <meta name="twitter:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica." />
-<meta name="twitter:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+<meta name="twitter:image" content="https://bibliaepub.netlify.app/og-image.png" />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%237A1F2B'/%3E%3Cpath d='M14 7h4v18h-4z' fill='%23F3F5F5'/%3E%3Cpath d='M7 14h18v4H7z' fill='%23F3F5F5'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="icon-180.png" />
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "BibliaEPUB",
-  "url": "https://lucasmauch.github.io/biblia-epub/",
+  "url": "https://bibliaepub.netlify.app/",
   "description": "Generador de planes de lectura bíblica en español. Descarga el plan como EPUB para lectores de tinta electrónica como el Xteink X4, Kobo o Boox.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (funciona en el navegador)",
@@ -221,6 +221,15 @@
           <span>Texto justificado</span></label>
         <label class="check"><input type="checkbox" id="conPortada" checked>
           <span>Incluir portada</span></label>
+        <div class="campo" id="campoEstiloPortada">
+          <label class="et" for="estiloPortada">Estilo de la portada</label>
+          <select id="estiloPortada">
+            <option value="actual" selected>Actual</option>
+            <option value="clasico">Clásico</option>
+            <option value="moderno">Moderno</option>
+            <option value="ficha">Ficha</option>
+          </select>
+        </div>
         <label class="check"><input type="checkbox" id="conIndice" checked>
           <span>Incluir índice de días</span></label>
         <label class="check"><input type="checkbox" id="conResumen" checked>
@@ -245,6 +254,10 @@
         <button class="x4-boton arriba" type="button" id="diaAnterior" aria-label="Ver el día anterior" title="Día anterior"></button>
         <button class="x4-boton abajo" type="button" id="diaSiguiente" aria-label="Ver el día siguiente" title="Día siguiente"></button>
       </div>
+      <button class="x4-girar" type="button" id="girarX4" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg>
+        <span>Ver horizontal</span>
+      </button>
       <p class="x4-pie">
         <span>Xteink X4 · 480 × 800</span>
         <strong id="contadorDia">Día 1</strong>

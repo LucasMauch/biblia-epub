@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Biblia en EPUB gratis: planes de lectura para tu ebook</title>
 <meta name="description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
-<link rel="canonical" href="https://lucasmauch.github.io/biblia-epub/" />
+<link rel="canonical" href="https://bibliaepub.netlify.app/" />
 <meta name="theme-color" content="#DBDEDA" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BibliaEPUB" />
-<meta property="og:url" content="https://lucasmauch.github.io/biblia-epub/" />
+<meta property="og:url" content="https://bibliaepub.netlify.app/" />
 <meta property="og:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
 <meta property="og:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica. Gratis y sin registro." />
-<meta property="og:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+<meta property="og:image" content="https://bibliaepub.netlify.app/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="BibliaEPUB: planes de lectura bíblica en EPUB" />
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Biblia en EPUB gratis: planes de lectura para tu ebook" />
 <meta name="twitter:description" content="Armá tu plan de lectura bíblica y descargalo en EPUB, listo para el Xteink X4, Kobo, Boox y cualquier lector de tinta electrónica." />
-<meta name="twitter:image" content="https://lucasmauch.github.io/biblia-epub/og-image.png" />
+<meta name="twitter:image" content="https://bibliaepub.netlify.app/og-image.png" />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%237A1F2B'/%3E%3Cpath d='M14 7h4v18h-4z' fill='%23F3F5F5'/%3E%3Cpath d='M7 14h18v4H7z' fill='%23F3F5F5'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="icon-180.png" />
@@ -349,23 +349,55 @@ code{
   border-radius:14px;padding:8.5% 9.5% 12%;
   box-shadow:0 20px 34px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.16);
 }
+.x4.horizontal .x4-marco{ aspect-ratio:114/69 }
+
+.x4-girar{
+  display:flex;align-items:center;gap:5px;margin:10px auto 0;padding:5px 10px;
+  background:transparent;border:1px solid var(--linea-suave);border-radius:99px;
+  color:var(--tinta-2);font-size:11px;cursor:pointer;
+}
+.x4-girar:hover{background:var(--panel-2)}
+.x4-girar svg{width:12px;height:12px}
 .x4-pantalla{
   position:relative;width:100%;height:100%;overflow:hidden;
   background:var(--eink);color:var(--eink-tinta);
   border-radius:2px;padding:7px 8px;
-  font-family:'Petrona',Georgia,serif;font-size:7.4px;line-height:1.34;
+  font-family:'Petrona',Georgia,serif;font-size:calc(7.4px * var(--esc,1));line-height:1.34;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
 }
-.x4-pantalla .p-tit{font-size:8.6px;font-weight:700;margin:0 0 1px}
+.x4-pantalla .p-tit{font-size:1.162em;font-weight:700;margin:0 0 1px}
 .x4-pantalla .p-fecha{
-  font-size:6.2px;color:#5A5A5A;margin:0 0 4px;
+  font-size:.838em;color:#5A5A5A;margin:0 0 4px;
   letter-spacing:.05em;text-transform:uppercase;
 }
 .x4-pantalla .p-lista{
-  font-size:6.9px;margin:0 0 5px;padding:3px 0;
+  font-size:.932em;margin:0 0 5px;padding:3px 0;
   border-top:.5px solid #9A9A96;border-bottom:.5px solid #9A9A96;
 }
-.x4-pantalla .p-cap{font-size:7.4px;font-weight:700;margin:0 0 2px}
+.x4-pantalla .p-cap{font-size:1em;font-weight:700;margin:0 0 2px}
+.x4-pantalla .p-tapa{text-align:center;padding-top:26%}
+.x4-pantalla .p-tapa-tit{font-size:1.5em;font-weight:700;margin:0 0 6px;line-height:1.25}
+.x4-pantalla .p-tapa-ver{font-size:.95em;margin:0 0 3px}
+.x4-pantalla .p-tapa-rango{font-size:.85em;color:#5A5A5A}
+
+.x4-pantalla .p-tapa-clasico{padding-top:22%}
+.x4-pantalla .p-tapa-clasico .p-tapa-tit{
+  text-transform:uppercase;letter-spacing:.08em;font-size:1.25em;
+  padding:.5em 0;margin:0 0 8px;
+  border-top:.5px solid #9A9A96;border-bottom:.5px solid #9A9A96;
+}
+.x4-pantalla .p-tapa-clasico .p-tapa-ver{font-style:italic}
+
+.x4-pantalla .p-tapa-moderno{text-align:left;padding-top:8%}
+.x4-pantalla .p-tapa-moderno .p-tapa-tit{font-size:1.35em}
+.x4-pantalla .p-tapa-moderno .p-tapa-meta{margin-top:60%;font-size:.78em;color:#5A5A5A}
+
+.x4-pantalla .p-tapa-ficha{padding-top:30%}
+.x4-pantalla .p-tapa-ficha .p-tapa-tit{
+  font-size:1.05em;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;
+}
+.x4-pantalla .p-tapa-ficha .p-tapa-ver,
+.x4-pantalla .p-tapa-ficha .p-tapa-rango{font-size:.85em}
 .x4-pantalla p{margin:0 0 2px}
 .x4-pantalla sup{font-size:.62em;color:#5A5A5A;padding-right:.15em}
 .p-fade{
@@ -505,7 +537,7 @@ code{
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "BibliaEPUB",
-  "url": "https://lucasmauch.github.io/biblia-epub/",
+  "url": "https://bibliaepub.netlify.app/",
   "description": "Generador de planes de lectura bíblica en español. Descarga el plan como EPUB para lectores de tinta electrónica como el Xteink X4, Kobo o Boox.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (funciona en el navegador)",
@@ -688,6 +720,15 @@ code{
           <span>Texto justificado</span></label>
         <label class="check"><input type="checkbox" id="conPortada" checked>
           <span>Incluir portada</span></label>
+        <div class="campo" id="campoEstiloPortada">
+          <label class="et" for="estiloPortada">Estilo de la portada</label>
+          <select id="estiloPortada">
+            <option value="actual" selected>Actual</option>
+            <option value="clasico">Clásico</option>
+            <option value="moderno">Moderno</option>
+            <option value="ficha">Ficha</option>
+          </select>
+        </div>
         <label class="check"><input type="checkbox" id="conIndice" checked>
           <span>Incluir índice de días</span></label>
         <label class="check"><input type="checkbox" id="conResumen" checked>
@@ -712,6 +753,10 @@ code{
         <button class="x4-boton arriba" type="button" id="diaAnterior" aria-label="Ver el día anterior" title="Día anterior"></button>
         <button class="x4-boton abajo" type="button" id="diaSiguiente" aria-label="Ver el día siguiente" title="Día siguiente"></button>
       </div>
+      <button class="x4-girar" type="button" id="girarX4" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg>
+        <span>Ver horizontal</span>
+      </button>
       <p class="x4-pie">
         <span>Xteink X4 · 480 × 800</span>
         <strong id="contadorDia">Día 1</strong>
@@ -983,7 +1028,7 @@ const S = {
   usarFechas:true,
   inicio:new Date().toISOString().slice(0,10),
   semana:[0,1,2,3,4,5,6],
-  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,indice:true,resumen:true}
+  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,portadaEstilo:"actual",indice:true,resumen:true}
 };
 
 /* Biblia propia en uso: {clave, nombre, libros, caps} */
@@ -2038,6 +2083,14 @@ sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
 .tapa { text-align: center; padding-top: 3em; }
 .tapa h1 { font-size: 1.7em; margin-bottom: 0.4em; }
 .tapa p { font-size: 0.9em; margin: 0.2em 0; }
+.tapa-clasico h1 { text-transform: uppercase; letter-spacing: 0.1em; font-size: 1.4em;
+                    padding: 0.5em 0; border-top: 1px solid #888; border-bottom: 1px solid #888; }
+.tapa-clasico p { font-style: italic; }
+.tapa-moderno { text-align: left; padding-top: 1.2em; }
+.tapa-moderno h1 { font-size: 1.6em; }
+.tapa-moderno .meta { margin-top: 8em; font-size: 0.8em; }
+.tapa-ficha h1 { font-size: 1.2em; text-transform: uppercase; letter-spacing: 0.05em; }
+.tapa-ficha p { font-size: 0.85em; }
 .indice p { margin: 0.15em 0; font-size: 0.9em; text-align: left; }
 `;
 }
@@ -2102,10 +2155,13 @@ async function generarEpub(plan,fechas,libros,onProgreso){
   let orden=1;
 
   if(S.fmt.portada){
-    const f = fechas ? `<p>Del ${fLarga(fechas[0])}<br />al ${fLarga(fechas[fechas.length-1])}</p>` : `<p>${plan.total} días</p>`;
-    O.file("tapa.xhtml",xhtml("Portada",
-      `<div class="tapa"><h1>${esc(S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura")}</h1>`+
-      `<p>${esc(infoVersion().nombre)}</p>${f}</div>`));
+    const titulo = esc(S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura");
+    const estilo = S.fmt.portadaEstilo && S.fmt.portadaEstilo!=="actual" ? " tapa-"+S.fmt.portadaEstilo : "";
+    const rangoLargo = fechas ? `Del ${fLarga(fechas[0])}<br />al ${fLarga(fechas[fechas.length-1])}` : `${plan.total} días`;
+    const cuerpo = S.fmt.portadaEstilo==="moderno"
+      ? `<h1>${titulo}</h1><p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
+      : `<h1>${titulo}</h1><p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
+    O.file("tapa.xhtml",xhtml("Portada",`<div class="tapa${estilo}">${cuerpo}</div>`));
     manifiesto.push(`<item id="tapa" href="tapa.xhtml" media-type="application/xhtml+xml"/>`);
     lomo.push(`<itemref idref="tapa"/>`);
     nav.push({id:"tapa",src:"tapa.xhtml",t:"Portada",o:orden++});
@@ -2363,6 +2419,7 @@ function recalcular(){
   const fija = !!S.tabla;
   $("#bloqueGrupos").hidden = fija;
   $("#fichaRitmo").hidden = fija;
+  $("#campoEstiloPortada").hidden = !S.fmt.portada;
 
   pintarPrevia(); pintarPantalla(); if(!fija) actualizarCuentas();
   $("#btnEpub").disabled = $("#btnTxt").disabled = !caps;
@@ -2391,15 +2448,37 @@ function pintarPrevia(){
 let muestraCache={clave:null,html:""};
 function pintarPantalla(){
   const p=$("#pantalla");
+  p.style.setProperty("--esc", S.fmt.tamano);
   const hay = PLAN.dias.length > 0;
-  diaPrevia = Math.min(Math.max(0,diaPrevia), Math.max(0,PLAN.dias.length-1));
+  const conPortada = hay && S.fmt.portada;
+  const piso = conPortada ? -1 : 0;
+  diaPrevia = Math.min(Math.max(piso,diaPrevia), Math.max(piso,PLAN.dias.length-1));
 
-  $("#diaAnterior").disabled = !hay || diaPrevia===0;
+  $("#diaAnterior").disabled = !hay || diaPrevia<=piso;
+  $("#diaAnterior").title = (hay && conPortada && diaPrevia===0) ? "Ver la portada" : "Día anterior";
   $("#diaSiguiente").disabled = !hay || diaPrevia>=PLAN.dias.length-1;
-  $("#contadorDia").textContent = hay ? `Día ${diaPrevia+1} de ${PLAN.dias.length.toLocaleString("es-AR")}` : "Sin plan";
+  $("#contadorDia").textContent = !hay ? "Sin plan" : diaPrevia===-1 ? "Portada" : `Día ${diaPrevia+1} de ${PLAN.dias.length.toLocaleString("es-AR")}`;
 
   if(!hay){
     p.innerHTML=`<p class="p-tit">Todavía nada</p><p style="font-size:6.6px;color:#666">Elegí libros en el paso 2 y el día aparece acá.</p>`;
+    return;
+  }
+
+  if(diaPrevia===-1){
+    const titulo = S.grupos.map(g=>g.nombre).join(" · ") || "Plan de lectura";
+    const fin = FECHAS && FECHAS[FECHAS.length-1];
+    const rango = FECHAS ? `Del ${esc(fCorta(FECHAS[0]))}<br>al ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
+    const rangoLinea = FECHAS ? `${esc(fCorta(FECHAS[0]))} – ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
+    const estilo = S.fmt.portadaEstilo;
+    p.innerHTML =
+      `<div class="p-tapa p-tapa-${esc(estilo)}">`+
+      (estilo==="moderno"
+        ? `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+          `<p class="p-tapa-meta">${esc(infoVersion().nombre)} · ${rangoLinea}</p>`
+        : `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+          `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`+
+          `<p class="p-tapa-rango">${rango}</p>`)+
+      `</div>`;
     return;
   }
 
@@ -2431,8 +2510,9 @@ function destello(){
 }
 
 function verDia(n){
+  const piso = S.fmt.portada ? -1 : 0;
   const tope = PLAN.dias.length-1;
-  const nuevo = Math.min(Math.max(0,n), Math.max(0,tope));
+  const nuevo = Math.min(Math.max(piso,n), Math.max(piso,tope));
   if(nuevo===diaPrevia) return;
   diaPrevia = nuevo;
   destello();
@@ -2666,9 +2746,17 @@ function conectar(){
   const chk = (id,k)=>$("#"+id).onchange = e=>{ S.fmt[k]=e.target.checked; muestraCache={clave:null,html:""}; recalcular(); };
   chk("parrafoVerso","parrafoVerso"); chk("justificado","justificado");
   chk("conPortada","portada"); chk("conIndice","indice"); chk("conResumen","resumen");
+  $("#estiloPortada").onchange = e=>{ S.fmt.portadaEstilo=e.target.value; recalcular(); };
 
   $("#diaAnterior").onclick = ()=>verDia(diaPrevia-1);
   $("#diaSiguiente").onclick = ()=>verDia(diaPrevia+1);
+
+  $("#girarX4").onclick = ()=>{
+    const horizontal = $(".x4").classList.toggle("horizontal");
+    const b = $("#girarX4");
+    b.setAttribute("aria-pressed", horizontal);
+    b.querySelector("span").textContent = horizontal ? "Ver vertical" : "Ver horizontal";
+  };
 
   $("#btnEpub").onclick = ()=>generar("epub");
   $("#btnTxt").onclick = ()=>generar("txt");

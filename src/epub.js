@@ -26,6 +26,14 @@ sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
 .tapa { text-align: center; padding-top: 3em; }
 .tapa h1 { font-size: 1.7em; margin-bottom: 0.4em; }
 .tapa p { font-size: 0.9em; margin: 0.2em 0; }
+.tapa-clasico h1 { text-transform: uppercase; letter-spacing: 0.1em; font-size: 1.4em;
+                    padding: 0.5em 0; border-top: 1px solid #888; border-bottom: 1px solid #888; }
+.tapa-clasico p { font-style: italic; }
+.tapa-moderno { text-align: left; padding-top: 1.2em; }
+.tapa-moderno h1 { font-size: 1.6em; }
+.tapa-moderno .meta { margin-top: 8em; font-size: 0.8em; }
+.tapa-ficha h1 { font-size: 1.2em; text-transform: uppercase; letter-spacing: 0.05em; }
+.tapa-ficha p { font-size: 0.85em; }
 .indice p { margin: 0.15em 0; font-size: 0.9em; text-align: left; }
 `;
 }
@@ -90,10 +98,13 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
   let orden=1;
 
   if(S.fmt.portada){
-    const f = fechas ? `<p>Del ${fLarga(fechas[0])}<br />al ${fLarga(fechas[fechas.length-1])}</p>` : `<p>${plan.total} días</p>`;
-    O.file("tapa.xhtml",xhtml("Portada",
-      `<div class="tapa"><h1>${esc(S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura")}</h1>`+
-      `<p>${esc(infoVersion().nombre)}</p>${f}</div>`));
+    const titulo = esc(S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura");
+    const estilo = S.fmt.portadaEstilo && S.fmt.portadaEstilo!=="actual" ? " tapa-"+S.fmt.portadaEstilo : "";
+    const rangoLargo = fechas ? `Del ${fLarga(fechas[0])}<br />al ${fLarga(fechas[fechas.length-1])}` : `${plan.total} días`;
+    const cuerpo = S.fmt.portadaEstilo==="moderno"
+      ? `<h1>${titulo}</h1><p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
+      : `<h1>${titulo}</h1><p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
+    O.file("tapa.xhtml",xhtml("Portada",`<div class="tapa${estilo}">${cuerpo}</div>`));
     manifiesto.push(`<item id="tapa" href="tapa.xhtml" media-type="application/xhtml+xml"/>`);
     lomo.push(`<itemref idref="tapa"/>`);
     nav.push({id:"tapa",src:"tapa.xhtml",t:"Portada",o:orden++});

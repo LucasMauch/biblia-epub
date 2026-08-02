@@ -315,23 +315,55 @@ code{
   border-radius:14px;padding:8.5% 9.5% 12%;
   box-shadow:0 20px 34px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.16);
 }
+.x4.horizontal .x4-marco{ aspect-ratio:114/69 }
+
+.x4-girar{
+  display:flex;align-items:center;gap:5px;margin:10px auto 0;padding:5px 10px;
+  background:transparent;border:1px solid var(--linea-suave);border-radius:99px;
+  color:var(--tinta-2);font-size:11px;cursor:pointer;
+}
+.x4-girar:hover{background:var(--panel-2)}
+.x4-girar svg{width:12px;height:12px}
 .x4-pantalla{
   position:relative;width:100%;height:100%;overflow:hidden;
   background:var(--eink);color:var(--eink-tinta);
   border-radius:2px;padding:7px 8px;
-  font-family:'Petrona',Georgia,serif;font-size:7.4px;line-height:1.34;
+  font-family:'Petrona',Georgia,serif;font-size:calc(7.4px * var(--esc,1));line-height:1.34;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);
 }
-.x4-pantalla .p-tit{font-size:8.6px;font-weight:700;margin:0 0 1px}
+.x4-pantalla .p-tit{font-size:1.162em;font-weight:700;margin:0 0 1px}
 .x4-pantalla .p-fecha{
-  font-size:6.2px;color:#5A5A5A;margin:0 0 4px;
+  font-size:.838em;color:#5A5A5A;margin:0 0 4px;
   letter-spacing:.05em;text-transform:uppercase;
 }
 .x4-pantalla .p-lista{
-  font-size:6.9px;margin:0 0 5px;padding:3px 0;
+  font-size:.932em;margin:0 0 5px;padding:3px 0;
   border-top:.5px solid #9A9A96;border-bottom:.5px solid #9A9A96;
 }
-.x4-pantalla .p-cap{font-size:7.4px;font-weight:700;margin:0 0 2px}
+.x4-pantalla .p-cap{font-size:1em;font-weight:700;margin:0 0 2px}
+.x4-pantalla .p-tapa{text-align:center;padding-top:26%}
+.x4-pantalla .p-tapa-tit{font-size:1.5em;font-weight:700;margin:0 0 6px;line-height:1.25}
+.x4-pantalla .p-tapa-ver{font-size:.95em;margin:0 0 3px}
+.x4-pantalla .p-tapa-rango{font-size:.85em;color:#5A5A5A}
+
+.x4-pantalla .p-tapa-clasico{padding-top:22%}
+.x4-pantalla .p-tapa-clasico .p-tapa-tit{
+  text-transform:uppercase;letter-spacing:.08em;font-size:1.25em;
+  padding:.5em 0;margin:0 0 8px;
+  border-top:.5px solid #9A9A96;border-bottom:.5px solid #9A9A96;
+}
+.x4-pantalla .p-tapa-clasico .p-tapa-ver{font-style:italic}
+
+.x4-pantalla .p-tapa-moderno{text-align:left;padding-top:8%}
+.x4-pantalla .p-tapa-moderno .p-tapa-tit{font-size:1.35em}
+.x4-pantalla .p-tapa-moderno .p-tapa-meta{margin-top:60%;font-size:.78em;color:#5A5A5A}
+
+.x4-pantalla .p-tapa-ficha{padding-top:30%}
+.x4-pantalla .p-tapa-ficha .p-tapa-tit{
+  font-size:1.05em;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;
+}
+.x4-pantalla .p-tapa-ficha .p-tapa-ver,
+.x4-pantalla .p-tapa-ficha .p-tapa-rango{font-size:.85em}
 .x4-pantalla p{margin:0 0 2px}
 .x4-pantalla sup{font-size:.62em;color:#5A5A5A;padding-right:.15em}
 .p-fade{

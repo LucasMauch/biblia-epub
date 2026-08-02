@@ -165,6 +165,7 @@ function recalcular(){
   const fija = !!S.tabla;
   $("#bloqueGrupos").hidden = fija;
   $("#fichaRitmo").hidden = fija;
+  $("#campoEstiloPortada").hidden = !S.fmt.portada;
 
   pintarPrevia(); pintarPantalla(); if(!fija) actualizarCuentas();
   $("#btnEpub").disabled = $("#btnTxt").disabled = !caps;
@@ -193,15 +194,37 @@ function pintarPrevia(){
 let muestraCache={clave:null,html:""};
 function pintarPantalla(){
   const p=$("#pantalla");
+  p.style.setProperty("--esc", S.fmt.tamano);
   const hay = PLAN.dias.length > 0;
-  diaPrevia = Math.min(Math.max(0,diaPrevia), Math.max(0,PLAN.dias.length-1));
+  const conPortada = hay && S.fmt.portada;
+  const piso = conPortada ? -1 : 0;
+  diaPrevia = Math.min(Math.max(piso,diaPrevia), Math.max(piso,PLAN.dias.length-1));
 
-  $("#diaAnterior").disabled = !hay || diaPrevia===0;
+  $("#diaAnterior").disabled = !hay || diaPrevia<=piso;
+  $("#diaAnterior").title = (hay && conPortada && diaPrevia===0) ? "Ver la portada" : "Día anterior";
   $("#diaSiguiente").disabled = !hay || diaPrevia>=PLAN.dias.length-1;
-  $("#contadorDia").textContent = hay ? `Día ${diaPrevia+1} de ${PLAN.dias.length.toLocaleString("es-AR")}` : "Sin plan";
+  $("#contadorDia").textContent = !hay ? "Sin plan" : diaPrevia===-1 ? "Portada" : `Día ${diaPrevia+1} de ${PLAN.dias.length.toLocaleString("es-AR")}`;
 
   if(!hay){
     p.innerHTML=`<p class="p-tit">Todavía nada</p><p style="font-size:6.6px;color:#666">Elegí libros en el paso 2 y el día aparece acá.</p>`;
+    return;
+  }
+
+  if(diaPrevia===-1){
+    const titulo = S.grupos.map(g=>g.nombre).join(" · ") || "Plan de lectura";
+    const fin = FECHAS && FECHAS[FECHAS.length-1];
+    const rango = FECHAS ? `Del ${esc(fCorta(FECHAS[0]))}<br>al ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
+    const rangoLinea = FECHAS ? `${esc(fCorta(FECHAS[0]))} – ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
+    const estilo = S.fmt.portadaEstilo;
+    p.innerHTML =
+      `<div class="p-tapa p-tapa-${esc(estilo)}">`+
+      (estilo==="moderno"
+        ? `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+          `<p class="p-tapa-meta">${esc(infoVersion().nombre)} · ${rangoLinea}</p>`
+        : `<p class="p-tapa-tit">${esc(titulo)}</p>`+
+          `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`+
+          `<p class="p-tapa-rango">${rango}</p>`)+
+      `</div>`;
     return;
   }
 
@@ -233,8 +256,9 @@ function destello(){
 }
 
 function verDia(n){
+  const piso = S.fmt.portada ? -1 : 0;
   const tope = PLAN.dias.length-1;
-  const nuevo = Math.min(Math.max(0,n), Math.max(0,tope));
+  const nuevo = Math.min(Math.max(piso,n), Math.max(piso,tope));
   if(nuevo===diaPrevia) return;
   diaPrevia = nuevo;
   destello();
@@ -468,9 +492,17 @@ function conectar(){
   const chk = (id,k)=>$("#"+id).onchange = e=>{ S.fmt[k]=e.target.checked; muestraCache={clave:null,html:""}; recalcular(); };
   chk("parrafoVerso","parrafoVerso"); chk("justificado","justificado");
   chk("conPortada","portada"); chk("conIndice","indice"); chk("conResumen","resumen");
+  $("#estiloPortada").onchange = e=>{ S.fmt.portadaEstilo=e.target.value; recalcular(); };
 
   $("#diaAnterior").onclick = ()=>verDia(diaPrevia-1);
   $("#diaSiguiente").onclick = ()=>verDia(diaPrevia+1);
+
+  $("#girarX4").onclick = ()=>{
+    const horizontal = $(".x4").classList.toggle("horizontal");
+    const b = $("#girarX4");
+    b.setAttribute("aria-pressed", horizontal);
+    b.querySelector("span").textContent = horizontal ? "Ver vertical" : "Ver horizontal";
+  };
 
   $("#btnEpub").onclick = ()=>generar("epub");
   $("#btnTxt").onclick = ()=>generar("txt");
