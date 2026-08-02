@@ -102,8 +102,9 @@ const PLANTILLAS = [
   {id:"b2anios", cat:"biblia", tit:"La Biblia en dos años", sub:"Menos de dos capítulos por día",
    grupos:[{nombre:"La Biblia",libros:rango(1,66),cpd:2,rep:false}], dias:730, tipo:"dias"},
 
-  {id:"b5x5", cat:"biblia", tit:"Cinco días por semana", sub:"La Biblia entera en un año, con los fines de semana libres",
-   grupos:[{nombre:"La Biblia",libros:rango(1,66),cpd:5,rep:false}], dias:261, tipo:"dias", semana:[1,2,3,4,5]},
+  {id:"b5x5", cat:"biblia", tit:"Cinco días por semana", sub:"La Biblia entera en un año · Antiguo Testamento cronológico, Salmos y Nuevo Testamento intercalados",
+   tabla:"cincoDias", dias:260, semana:[1,2,3,4,5],
+   detalle:"Cronograma del Five Day Bible Reading Program (Lower Light Publications, edición 2026), fivedaybiblereading.com. El Antiguo Testamento va en el orden aproximado en que pasaron los hechos, los Salmos se intercalan donde corresponden históricamente y el Nuevo Testamento se reparte a lo largo del año. No cubre los ciento cincuenta salmos: faltan el 21, 78, 110 y 137 en el cronograma original."},
 
   {id:"b180", cat:"biblia", tit:"La Biblia en medio año", sub:"Siete capítulos por día",
    grupos:[{nombre:"La Biblia",libros:rango(1,66),cpd:7,rep:false}], dias:180, tipo:"dias"},

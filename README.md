@@ -134,3 +134,5 @@ Textos bíblicos: las tres versiones incluidas son de dominio público. Cualquie
 - La idea original es el [BSB Reading Plan Generator](https://github.com/benkaiser/bsb-plan-generator) de Ben Kaiser.
 - El texto de las versiones públicas viene de la [API de getBible](https://getbible.net), construida sobre los módulos de [CrossWire Bible Society](https://crosswire.org).
 - El calendario de lectura de Robert Murray M'Cheyne se publicó en Dundee en 1842 y está en dominio público.
+- El plan "Cinco días por semana" usa el cronograma del [Five Day Bible Reading Program](https://www.fivedaybiblereading.com/) (Lower Light Publications), redistribuido con su permiso: gratis, sin alterar el orden de lectura.
+- El sistema de las diez listas es el de Grant Horner, profesor de The Master's University.

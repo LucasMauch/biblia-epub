@@ -29,7 +29,8 @@ function cargarPlantilla(id){
   S.dias=p.dias; $("#totalDias").value=p.dias;
   diaPrevia = 0;
   if(id==="libre") $("#plegableGrupos").open = true;
-  if(p.semana){ S.semana=[...p.semana]; pintarSemana(); }
+  S.semana = p.semana ? [...p.semana] : [0,1,2,3,4,5,6];
+  pintarSemana();
   pintarPlantillas(); pintarGrupos(); recalcular();
 }
 
@@ -50,6 +51,7 @@ function duracion(p){
   if(p.id==="provmes") return "sin fin";
   if(d>=730) return "2 años";
   if(d===365) return "1 año";
+  if(p.semana && p.semana.length===5 && d>=250 && d<=270) return "1 año";
   if(d>=300) return Math.round(d/30)+" meses";
   if(d>=60) return Math.round(d/30)+" meses";
   if(d>=14) return d+" días";
