@@ -197,9 +197,26 @@ const ATAJOS = [
   ["Poéticos",POET],["Profetas",PROF],["Evangelios",EVANG],["Cartas de Pablo",PABLO],["Nada",[]]
 ];
 
+/* Grabados de Gustave Doré (1866, dominio público) para la portada "Ilustrada".
+   Fuente: Wikimedia Commons, colección "Doré's Bible Illustrations". */
+const PORTADAS_ILUSTRADAS = [
+  {id:"creacion", tit:"La creación de la luz", ref:"Génesis 1"},
+  {id:"diluvio", tit:"El diluvio", ref:"Génesis 7"},
+  {id:"sinai", tit:"La entrega de la Ley", ref:"Éxodo 20"},
+  {id:"goliat", tit:"David vence a Goliat", ref:"1 Samuel 17"},
+  {id:"saba", tit:"La reina de Sabá visita a Salomón", ref:"1 Reyes 10"},
+  {id:"elias", tit:"Elías sube al cielo", ref:"2 Reyes 2"},
+  {id:"job", tit:"Job recibe las malas noticias", ref:"Job 1"},
+  {id:"isaias", tit:"El profeta Isaías", ref:"Isaías"},
+  {id:"ezequiel", tit:"El valle de los huesos secos", ref:"Ezequiel 37"},
+  {id:"daniel", tit:"Daniel en el foso de los leones", ref:"Daniel 6"},
+  {id:"sermon", tit:"El Sermón del Monte", ref:"Mateo 5"},
+  {id:"patmos", tit:"Juan en Patmos", ref:"Apocalipsis 1"},
+];
+
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 export {
   LIBROS, rango, AT, NT, PENT, HIST, POET, PROF, EVANG, PABLO, SALMOS, PROV, AT_SIN_SP,
-  VERSIONES, PLANTILLAS, CATEGORIAS, ATAJOS, SAPIENCIALES, HISTORIA, CRONOLOGICO, MENORES, DIAS_SEM, DIAS_LARGO, MESES, MESES_L, esc
+  VERSIONES, PLANTILLAS, CATEGORIAS, ATAJOS, SAPIENCIALES, HISTORIA, CRONOLOGICO, MENORES, DIAS_SEM, DIAS_LARGO, MESES, MESES_L, esc, PORTADAS_ILUSTRADAS
 };

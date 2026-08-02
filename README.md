@@ -20,7 +20,7 @@ Todo pasa en tu navegador. No hay servidor, no hay cuenta, no se sube nada.
 - **Calendario**: fechas reales con los días de la semana que vos leas, o días numerados sin fecha.
 - **Vista previa en el aparato**: la maqueta del lector muestra el día que elijas con el texto real de la versión, y se pasa de día con los botones laterales o tocando una fila de la tabla.
 - **Salida pensada para pantallas chicas**: EPUB 2 con un archivo por día, sin imágenes ni fuentes embebidas. También exporta TXT.
-- **Cinco estilos de portada**: Actual, Clásico, Moderno, Ficha o Ilustrada (con un grabado de Gustave Doré, ~28 KB). Las primeras cuatro son solo texto; la ilustrada es la única que agrega peso al EPUB.
+- **Cinco estilos de portada**: Actual, Clásico, Moderno, Ficha o Ilustrada (con uno de doce grabados de Gustave Doré a elección, ~25-60 KB). Las primeras cuatro son solo texto; la ilustrada es la única que agrega peso al EPUB.
 - **Biblias propias**: si armaste tu propia traducción, una armonía de los Evangelios o una compilación devocional en `.xmm` o Zefania, la cargás y queda guardada en tu navegador.
 
 ## Versiones incluidas
@@ -137,4 +137,4 @@ Textos bíblicos: las tres versiones incluidas son de dominio público. Cualquie
 - El calendario de lectura de Robert Murray M'Cheyne se publicó en Dundee en 1842 y está en dominio público.
 - El plan "Cinco días por semana" usa el cronograma del [Five Day Bible Reading Program](https://www.fivedaybiblereading.com/) (Lower Light Publications), redistribuido con su permiso: gratis, sin alterar el orden de lectura.
 - El sistema de las diez listas es el de Grant Horner, profesor de The Master's University.
-- La portada "Ilustrada" usa *La creación de la luz*, grabado de Gustave Doré (1866) para *La Grande Bible de Tours*, de dominio público. Vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:001.The_Creation_of_Light.jpg).
+- La portada "Ilustrada" deja elegir entre doce grabados de Gustave Doré (1866) para *La Grande Bible de Tours*, todos de dominio público, vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/Dor%C3%A9's_Bible_Illustrations): *La creación de la luz* (Gn 1), *El diluvio* (Gn 7), *La entrega de la Ley* (Éx 20), *David vence a Goliat* (1 S 17), *La reina de Sabá visita a Salomón* (1 R 10), *Elías sube al cielo* (2 R 2), *Job recibe las malas noticias* (Job 1), *El profeta Isaías*, *El valle de los huesos secos* (Ez 37), *Daniel en el foso de los leones* (Dn 6), *El Sermón del Monte* (Mt 5) y *Juan en Patmos* (Ap 1).

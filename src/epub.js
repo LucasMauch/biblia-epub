@@ -35,6 +35,7 @@ sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
 .tapa-ficha h1 { font-size: 1.2em; text-transform: uppercase; letter-spacing: 0.05em; }
 .tapa-ficha p { font-size: 0.85em; }
 .tapa .sub { font-size: 0.8em; color: #555; margin: 0 0 0.8em 0; }
+.tapa .cat { font-size: 0.7em; font-weight: bold; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.3em 0; }
 .tapa-ilustrada { padding-top: 0; }
 .tapa-ilustrada img { width: 100%; display: block; margin: 0 0 1.2em 0; }
 .tapa-ilustrada h1 { font-size: 1.3em; }
@@ -102,8 +103,9 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
   let orden=1, hayImgTapa=false;
 
   if(S.fmt.portada){
-    const {titulo:nombrePlan, sub} = tituloPlan();
+    const {titulo:nombrePlan, sub, categoria} = tituloPlan();
     const tit = esc(nombrePlan);
+    const catHtml = categoria ? `<p class="cat">${esc(categoria)}</p>` : "";
     const estiloId = S.fmt.portadaEstilo || "actual";
     const estilo = estiloId!=="actual" ? " tapa-"+estiloId : "";
     const subHtml = sub ? `<p class="sub">${esc(sub)}</p>` : "";
@@ -111,7 +113,8 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
     let img = "";
     if(estiloId==="ilustrada"){
       try{
-        const buf = await fetch("portada-dore.jpg").then(r=>r.arrayBuffer());
+        const id = S.fmt.portadaImagen || "creacion";
+        const buf = await fetch(`img/portada-dore-${id}.jpg`).then(r=>r.arrayBuffer());
         O.file("portada.jpg", buf);
         manifiesto.push(`<item id="img-tapa" href="portada.jpg" media-type="image/jpeg"/>`);
         img = `<img src="portada.jpg" alt="" />`;
@@ -119,8 +122,8 @@ export async function generarEpub(plan,fechas,libros,onProgreso){
       }catch(e){ /* Sin imagen si falla la descarga; la tapa sigue andando solo con texto. */ }
     }
     const cuerpo = estiloId==="moderno"
-      ? `<h1>${tit}</h1>${subHtml}<p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
-      : `${img}<h1>${tit}</h1>${subHtml}<p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
+      ? `${catHtml}<h1>${tit}</h1>${subHtml}<p class="meta">${esc(infoVersion().nombre)} — ${rangoLargo}</p>`
+      : `${img}${catHtml}<h1>${tit}</h1>${subHtml}<p>${esc(infoVersion().nombre)}</p><p>${rangoLargo}</p>`;
     O.file("tapa.xhtml",xhtml("Portada",`<div class="tapa${estilo}">${cuerpo}</div>`));
     manifiesto.push(`<item id="tapa" href="tapa.xhtml" media-type="application/xhtml+xml"/>`);
     lomo.push(`<itemref idref="tapa"/>`);

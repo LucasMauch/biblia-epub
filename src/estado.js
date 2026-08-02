@@ -1,7 +1,7 @@
 /* Estado de la aplicación y consultas que dependen de la versión activa.
    Parte de BibliaEPUB — https://github.com/LucasMauch/biblia-epub */
 
-import { LIBROS, VERSIONES, PLANTILLAS } from './datos.js';
+import { LIBROS, VERSIONES, PLANTILLAS, CATEGORIAS } from './datos.js';
 
 export const S = {
   version:"valera",
@@ -13,7 +13,7 @@ export const S = {
   usarFechas:true,
   inicio:new Date().toISOString().slice(0,10),
   semana:[0,1,2,3,4,5,6],
-  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,portadaEstilo:"actual",indice:true,resumen:true}
+  fmt:{tamano:1,numeros:"sup",parrafoVerso:false,justificado:false,portada:true,portadaEstilo:"actual",portadaImagen:"creacion",indice:true,resumen:true}
 };
 
 /* Biblia propia en uso: {clave, nombre, libros, caps} */
@@ -42,12 +42,17 @@ export function capsLibro(n){
   return LIBROS[n-1].caps;
 }
 
-/* Título y bajada para la portada: si hay una plantilla conocida activa,
-   usa su nombre descriptivo ("Nuevo Testamento en 90 días") en vez de los
-   nombres crudos de los grupos de lectura ("Nuevo Testamento"). */
+/* Título, bajada y categoría para la portada: si hay una plantilla conocida
+   activa, usa su nombre descriptivo ("Nuevo Testamento en 90 días") y su
+   categoría ("Nuevo Testamento") en vez de solo los nombres crudos de los
+   grupos de lectura ("Nuevo Testamento"), para que la tapa deje claro de
+   qué alcance es el plan (toda la Biblia, solo NT, una porción, etc). */
 export function tituloPlan(){
   const p = S.plantilla && PLANTILLAS.find(x=>x.id===S.plantilla);
-  if(p) return {titulo:p.tit, sub:p.sub||""};
-  return {titulo:S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura", sub:""};
+  if(p){
+    const cat = CATEGORIAS.find(c=>c[0]===p.cat);
+    return {titulo:p.tit, sub:p.sub||"", categoria:cat?cat[1]:""};
+  }
+  return {titulo:S.grupos.map(g=>g.nombre).join(" · ")||"Plan de lectura", sub:"", categoria:""};
 }
 

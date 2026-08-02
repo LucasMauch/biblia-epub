@@ -2,7 +2,7 @@
    Parte de BibliaEPUB — https://github.com/LucasMauch/biblia-epub */
 
 import { LIBROS } from './datos.js';
-import { LOCAL_ACTIVA } from './estado.js';
+import { S, LOCAL_ACTIVA } from './estado.js';
 
 export const CACHE = {};
 const FUENTES = [

@@ -4,7 +4,7 @@
 
 
 import {
-  LIBROS, VERSIONES, PLANTILLAS, CATEGORIAS, ATAJOS, DIAS_SEM, MESES, esc
+  LIBROS, VERSIONES, PLANTILLAS, CATEGORIAS, ATAJOS, DIAS_SEM, MESES, esc, PORTADAS_ILUSTRADAS
 } from './datos.js';
 import { S, usarLocal, esLocal, infoVersion, libroSirve, capsLibro, tituloPlan } from './estado.js';
 import { armarPlan, capsGrupo, fechasDe, fCorta, fLarga, referencia } from './plan.js';
@@ -166,6 +166,7 @@ function recalcular(){
   $("#bloqueGrupos").hidden = fija;
   $("#fichaRitmo").hidden = fija;
   $("#campoEstiloPortada").hidden = !S.fmt.portada;
+  $("#galeriaPortadas").hidden = !(S.fmt.portada && S.fmt.portadaEstilo==="ilustrada");
 
   pintarPrevia(); pintarPantalla(); if(!fija) actualizarCuentas();
   $("#btnEpub").disabled = $("#btnTxt").disabled = !caps;
@@ -211,22 +212,25 @@ function pintarPantalla(){
   }
 
   if(diaPrevia===-1){
-    const {titulo, sub} = tituloPlan();
+    const {titulo, sub, categoria} = tituloPlan();
     const fin = FECHAS && FECHAS[FECHAS.length-1];
     const rango = FECHAS ? `Del ${esc(fCorta(FECHAS[0]))}<br>al ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
     const rangoLinea = FECHAS ? `${esc(fCorta(FECHAS[0]))} – ${esc(fCorta(fin)+" "+fin.getFullYear())}` : `${PLAN.total} días`;
     const estilo = S.fmt.portadaEstilo;
+    const catHtml = categoria ? `<p class="p-tapa-cat">${esc(categoria)}</p>` : "";
     const subHtml = sub ? `<p class="p-tapa-sub">${esc(sub)}</p>` : "";
+    const img = PORTADAS_ILUSTRADAS.find(x=>x.id===S.fmt.portadaImagen) || PORTADAS_ILUSTRADAS[0];
     p.innerHTML =
       `<div class="p-tapa p-tapa-${esc(estilo)}">`+
       (estilo==="ilustrada"
-        ? `<img class="p-tapa-img" src="portada-dore.jpg" alt="" />`+
+        ? `<img class="p-tapa-img" src="img/portada-dore-${esc(img.id)}.jpg" alt="" />`+
+          catHtml+
           `<p class="p-tapa-tit">${esc(titulo)}</p>`+
           `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`
         : estilo==="moderno"
-        ? `<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
+        ? catHtml+`<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
           `<p class="p-tapa-meta">${esc(infoVersion().nombre)} · ${rangoLinea}</p>`
-        : `<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
+        : catHtml+`<p class="p-tapa-tit">${esc(titulo)}</p>`+subHtml+
           `<p class="p-tapa-ver">${esc(infoVersion().nombre)}</p>`+
           `<p class="p-tapa-rango">${rango}</p>`)+
       `</div>`;
@@ -517,11 +521,26 @@ function conectar(){
   $("#btnTxt").onclick = ()=>generar("txt");
 }
 
+function pintarGaleria(){
+  const g = $("#galeriaPortadas");
+  g.innerHTML = PORTADAS_ILUSTRADAS.map(p=>
+    `<button class="miniatura" type="button" data-img="${p.id}" aria-pressed="${p.id===S.fmt.portadaImagen}" title="${esc(p.tit)} — ${esc(p.ref)}">`+
+    `<img src="img/mini-${p.id}.jpg" alt="" loading="lazy" />`+
+    `</button>`
+  ).join("");
+  g.querySelectorAll("[data-img]").forEach(b=>b.onclick=()=>{
+    S.fmt.portadaImagen = b.dataset.img;
+    g.querySelectorAll("[data-img]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    pintarPantalla();
+  });
+}
+
 (function inicio(){
   $("#fechaInicio").value = S.inicio;
   pintarVersiones();
   $("#ayudaVersion").textContent = VERSIONES[S.version].nota;
   pintarSemana();
+  pintarGaleria();
   conectar();
   cargarPlantilla("anio");
   Almacen.listar().then(m=>{ META=m||[]; pintarMias(); }).catch(()=>{ META=[]; pintarMias(); });
